@@ -1,0 +1,83 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Kayıt Ol";
+}
+
+
+
+<style>
+    .register-wrapper {
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .register-card {
+        width: 100%;
+        max-width: 400px;
+        border: none;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        padding: 2.25rem;
+        background-color: #ffffff;
+    }
+
+    .register-card .form-control {
+        border-radius: 10px;
+        padding: 0.7rem 0.95rem;
+        border: 1px solid #dee2e6;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .register-card .form-control:focus {
+        border-color: #0d6efd;
+        box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+    }
+
+    .register-btn {
+        border-radius: 10px;
+        padding: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.3px;
+    }
+</style>
+
+<div class="container register-wrapper">
+    <div class="register-card">
+        <div class="text-center mb-4">
+            <h3 class="fw-bold mb-1">Kayıt Ol</h3>
+            <p class="text-muted small mb-0">Devam etmek için bilgilerinizi girin</p>
+        </div>
+
+        <form asp-action="KayitOl" asp-controller="Admin" method="post">
+            @Html.AntiForgeryToken()
+
+            <div class="mb-3">
+                <label for="Username" class="form-label fw-medium">Kullanıcı Adı</label>
+                <input type="text"
+                       id="Username"
+                       name="kullanici"
+                       class="form-control"
+                       placeholder="Kullanıcı adınız"
+                       autocomplete="username"
+                       required />
+            </div>
+
+            <div class="mb-4">
+                <label for="Password" class="form-label fw-medium">Şifre</label>
+                <input type="password"
+                       id="Password"
+                       name="sifre"
+                       class="form-control"
+                       placeholder="••••••••"
+                       autocomplete="new-password"
+                       required />
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 register-btn">
+                Kayıt Ol
+            </button>
+        </form>
+    </div>
+</div>

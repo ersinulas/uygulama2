@@ -1,0 +1,121 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using uygulama2.Data;
+using uygulama2.Models;
+
+namespace uygulama2.Controllers
+{
+    public class AdminController : Controller
+    {
+        private readonly AppDbContext db;
+
+        private readonly IWebHostEnvironment env;
+        public AdminController(AppDbContext context,IWebHostEnvironment environment)
+        {
+            db = context;
+            env = environment;
+        }
+        public IActionResult KayitOl()
+        {
+
+            return View();
+        }
+        [HttpPost]
+        public IActionResult KayitOl(string kullanici, string sifre)
+        {
+            Kullanicilar kl = new Kullanicilar();
+            kl.kullaniciAdi = kullanici;
+            kl.sifre = sifre;
+            db.Kullanicilar.Add(kl);
+            db.SaveChanges();
+            return RedirectToAction("Giris", "Admin");
+        }
+        public IActionResult Giris()
+        {
+            return View();
+        }
+        [HttpPost]
+        public IActionResult Giris(string kullanici, string sifre)
+        {
+            var dogru = db.Kullanicilar.FirstOrDefault(x => x.kullaniciAdi == kullanici && x.sifre == sifre);
+            if (dogru == null)
+            {
+                return View();
+            }
+            HttpContext.Session.SetInt32("id", dogru.Id);
+            HttpContext.Session.SetString("kullanici", dogru.kullaniciAdi);
+            return RedirectToAction("index");
+        }
+        public bool  kontrol() 
+        {
+            var id = HttpContext.Session.GetInt32("id");
+            var kullanici = HttpContext.Session.GetString("kullanici");
+            if (id == null || kullanici == null)
+            {
+               return false;
+            }
+           return true;
+        }
+        public IActionResult index()
+        {
+            if(!kontrol())
+            {
+                return RedirectToAction("Giris", "Admin");
+            }
+            return View();
+        }
+        public IActionResult ProjeEkle()
+        {
+            if (!kontrol())
+            {
+                return RedirectToAction("Giris", "Admin");
+            }
+            return View();
+        }
+        [HttpPost]
+        public IActionResult ProjeEkle(string baslik,string aciklama,IFormFile gorsel)
+        {
+            if(string.IsNullOrEmpty(baslik) || string.IsNullOrEmpty(aciklama))
+            {
+                ViewBag.Hata = "Başlık Yada Açıklama Boş Olamaz";
+            }
+            if(gorsel==null || gorsel.Length == 0)
+            {
+                ViewBag.Hata = "Görsel Boş Olamaz";
+            }
+            string uzanti = Path.GetExtension(gorsel.FileName).ToLowerInvariant();
+            string[] izinliUzantilar =
+            {
+                ".jpg",".jpeg",".png",".webp"
+            };
+            if (!izinliUzantilar.Contains(uzanti))
+            {
+                ViewBag.Hata = "Görsel türü jpg, jpeg, png, webp olmalıdır";
+            }
+            if (gorsel.Length > 5 * 1024 * 1024)
+            {
+                ViewBag.Hata = "boyutu 5mb den az olmalıdır";
+            }
+            string dosyaAdi = Guid.NewGuid().ToString()+uzanti;
+            string klasoryolu = Path.Combine(env.WebRootPath, "img");
+            Directory.CreateDirectory(klasoryolu);
+            string dosyaYolu = Path.Combine(klasoryolu, dosyaAdi);
+            using(FileStream stream=new FileStream(dosyaYolu, FileMode.CreateNew))
+            {
+                gorsel.CopyTo(stream);
+            }
+
+            Hizmetler hz = new Hizmetler();
+            hz.Adi = baslik;
+            hz.Aciklama = aciklama;
+            hz.Resim = "/img/" + dosyaAdi;
+            db.Hizmetler.Add(hz);
+            db.SaveChanges();
+            return RedirectToAction("Projeler");
+        }
+
+        public IActionResult Projeler()
+        {
+            return View();
+        }
+    }
+}
