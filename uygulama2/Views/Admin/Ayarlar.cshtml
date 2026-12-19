@@ -1,0 +1,150 @@
+﻿@{
+    ViewData["Title"] = "Site Ayarları";
+    Layout = "_AdminLayout";
+}
+@model Ayarlar
+
+<div class="d-flex align-items-center justify-content-between mb-4">
+    <h2 class="h5 fw-bold text-dark mb-0">Site Ayarları</h2>
+    <a href="javascript:history.back()" class="btn btn-outline-secondary btn-sm px-3 py-2 rounded-2">
+        <i class="bi bi-arrow-left me-1"></i>Geri Dön
+    </a>
+</div>
+
+<form id="settingsForm" method="post" enctype="multipart/form-data" novalidate asp-route-id="@Model.Id" asp-action="Ayarlar" asp-controller="Admin">
+    <input type="hidden" asp-for="Id" />
+
+    <!-- 1. Genel Bilgiler -->
+    <div class="mb-3">
+        <label asp-for="Adi" class="form-label fw-semibold small text-dark">Site Adı / Başlık</label>
+        <input type="text" class="form-control" asp-for="Adi" placeholder="Site adını girin" name="Adi" required value="@Model.Adi" />
+        <div class="invalid-feedback">Lütfen bir site adı girin.</div>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Aciklama" class="form-label fw-semibold small text-dark">Site Açıklaması (Meta Description)</label>
+        <textarea class="form-control" asp-for="Aciklama" name="aciklama" rows="3" placeholder="Site açıklamasını girin">@Model.Aciklama</textarea>
+    </div>
+
+    <!-- 2. Görseller (Logo & Favicon) -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-6">
+            <label for="logoInput" class="form-label fw-semibold small text-dark">Logo Seç</label>
+            <input type="file" name="logo" class="form-control" id="logoInput"  accept="image/*" />
+            @if (!string.IsNullOrEmpty(Model.Logo))
+            {
+                <div class="mt-2">
+                    <span class="d-block small text-muted mb-1">Mevcut Logo:</span>
+                    <img src="~/@Model.Logo" alt="Mevcut logo" class="img-thumbnail rounded-2" style="max-height: 100px; object-fit: contain;" />
+                </div>
+            }
+            <div id="logoPreviewBox" class="mt-2 d-none">
+                <span class="d-block small text-muted mb-1">Yeni Logo Önizleme:</span>
+                <img id="logoPreviewImg" src="" alt="Seçilen logo" class="img-thumbnail rounded-2" style="max-height: 100px; object-fit: contain;" />
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <label for="faviconInput" class="form-label fw-semibold small text-dark">Favicon Seç</label>
+            <input type="file" name="favicon" class="form-control" id="faviconInput"  accept="image/*,.ico" />
+            @if (!string.IsNullOrEmpty(Model.Favicon))
+            {
+                <div class="mt-2">
+                    <span class="d-block small text-muted mb-1">Mevcut Favicon:</span>
+                    <img src="~/@Model.Favicon" alt="Mevcut favicon" class="img-thumbnail rounded-2"  style="max-height: 64px; object-fit: contain;" />
+                </div>
+            }
+            <div id="faviconPreviewBox" class="mt-2 d-none">
+                <span class="d-block small text-muted mb-1">Yeni Favicon Önizleme:</span>
+                <img id="faviconPreviewImg" src="" alt="Seçilen favicon" class="img-thumbnail rounded-2" style="max-height: 64px; object-fit: contain;" />
+            </div>
+        </div>
+    </div>
+
+    <hr class="my-4 text-secondary opacity-25" />
+
+    <!-- 3. İletişim Bilgileri -->
+    <h3 class="h6 fw-bold text-dark mb-3">İletişim Bilgileri</h3>
+    <div class="row g-3 mb-3">
+        <div class="col-md-6">
+            <label asp-for="Email" class="form-label fw-semibold small text-dark">E-posta Adresi</label>
+            <input type="email" class="form-control" name="email" asp-for="Email" value="@Model.Email" />
+        </div>
+        <div class="col-md-6">
+            <label asp-for="Telefon" class="form-label fw-semibold small text-dark">Telefon</label>
+            <input type="text" class="form-control" name="telefon" asp-for="Telefon"  value="@Model.Telefon" />
+        </div>
+    </div>
+
+    <div class="mb-4">
+        <label asp-for="Adres" class="form-label fw-semibold small text-dark">Adres</label>
+        <textarea class="form-control" asp-for="Adres" name="adres" rows="2" placeholder="Açık adres bilgisini girin">@Model.Adres</textarea>
+    </div>
+
+    <hr class="my-4 text-secondary opacity-25" />
+
+    <!-- 4. Sosyal Medya Bağlantıları -->
+    <h3 class="h6 fw-bold text-dark mb-3">Sosyal Medya Bağlantıları</h3>
+    <div class="row g-3 mb-4">
+        <div class="col-md-6">
+            <label asp-for="Facebook" class="form-label fw-semibold small text-dark">
+                <i class="bi bi-facebook me-1 text-primary"></i>Facebook
+            </label>
+            <input type="url" name="facebook" class="form-control" asp-for="Facebook" value="@Model.Facebook" />
+        </div>
+        <div class="col-md-6">
+            <label asp-for="Twitter" class="form-label fw-semibold small text-dark">
+                <i class="bi bi-twitter-x me-1"></i>Twitter / X
+            </label>
+            <input type="url" name="twitter" class="form-control" asp-for="Twitter" value="@Model.Twitter" />
+        </div>
+        <div class="col-md-6">
+            <label asp-for="Instagram" class="form-label fw-semibold small text-dark">
+                <i class="bi bi-instagram me-1 text-danger"></i>Instagram
+            </label>
+            <input type="url" name="instagram" class="form-control" asp-for="Instagram" value="@Model.Instagram" />
+        </div>
+        <div class="col-md-6">
+            <label asp-for="Linkedin" class="form-label fw-semibold small text-dark">
+                <i class="bi bi-linkedin me-1 text-info"></i>LinkedIn
+            </label>
+            <input type="url" name="linkedn" class="form-control" asp-for="Linkedin" value="@Model.Linkedin" />
+        </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary px-4 py-2 rounded-2">
+        <i class="bi bi-check-lg me-1"></i>Kaydet
+    </button>
+</form>
+
+@section Scripts {
+    <script>
+        (function () {
+            function setupImagePreview(inputId, boxId, imgId) {
+                const inputEl = document.getElementById(inputId);
+                const previewBox = document.getElementById(boxId);
+                const previewImg = document.getElementById(imgId);
+                if (!inputEl || !previewBox || !previewImg) return;
+
+                inputEl.addEventListener("change", () => {
+                    const file = inputEl.files && inputEl.files[0];
+                    if (!file) {
+                        previewBox.classList.add("d-none");
+                        previewImg.src = "";
+                        return;
+                    }
+
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        previewImg.src = e.target.result;
+                        previewBox.classList.remove("d-none");
+                    };
+                    reader.readAsDataURL(file);
+                });
+            }
+
+            setupImagePreview("logoInput", "logoPreviewBox", "logoPreviewImg");
+            setupImagePreview("faviconInput", "faviconPreviewBox", "faviconPreviewImg");
+        })();
+    </script>
+}

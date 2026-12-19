@@ -205,5 +205,83 @@ namespace uygulama2.Controllers
             return RedirectToAction("Projeler");
 
         }
+       [HttpGet]
+        public IActionResult Ayarlar()
+        {
+            if (!kontrol())
+            {
+                return RedirectToAction("Giris", "Admin");
+            }
+            var ayarlar = db.Ayarlar.FirstOrDefault();
+            return View(ayarlar);
+        }
+        [HttpPost]
+        public IActionResult Ayarlar(string Adi,string aciklama,string facebook,string twitter,string linkedn,string instagram,string email,string telefon,string adres, IFormFile logo, IFormFile favicon)
+        {
+            if (!kontrol())
+            {
+                return RedirectToAction("Giris", "Admin");
+            }
+            var ayar = db.Ayarlar.FirstOrDefault();
+            ayar.Adi = Adi;
+            ayar.Aciklama = aciklama;
+            ayar.Facebook = facebook;
+            ayar.Twitter = twitter;
+            ayar.Linkedin = linkedn;
+            ayar.Instagram = instagram;
+            ayar.Email = email;
+            ayar.Telefon = telefon;
+            ayar.Adres = adres;
+            if (logo != null && favicon != null && logo.Length != 0 && favicon.Length != 0)
+            {
+                string uzanti = Path.GetExtension(logo.FileName).ToLowerInvariant();
+                string[] izinliUzantilar =
+                {
+                ".jpg",".jpeg",".png",".webp"
+            };
+                if (!izinliUzantilar.Contains(uzanti))
+                {
+                    ViewBag.Hata = "Görsel türü jpg, jpeg, png, webp olmalıdır";
+                }
+                if (logo.Length > 5 * 1024 * 1024)
+                {
+                    ViewBag.Hata = "boyutu 5mb den az olmalıdır";
+                }
+                string dosyaAdi = Guid.NewGuid().ToString() + uzanti;
+                string klasoryolu = Path.Combine(env.WebRootPath, "img");
+                Directory.CreateDirectory(klasoryolu);
+                string dosyaYolu = Path.Combine(klasoryolu, dosyaAdi);
+                using (FileStream stream = new FileStream(dosyaYolu, FileMode.CreateNew))
+                {
+                    logo.CopyTo(stream);
+                }
+                ayar.Logo = "img/" + dosyaAdi;
+                uzanti = Path.GetExtension(favicon.FileName).ToLowerInvariant();
+                string[] izinliUzantilari =
+                {
+                ".jpg",".jpeg",".png",".webp"
+            };
+                if (!izinliUzantilari.Contains(uzanti))
+                {
+                    ViewBag.Hata = "Görsel türü jpg, jpeg, png, webp olmalıdır";
+                }
+                if (favicon.Length > 5 * 1024 * 1024)
+                {
+                    ViewBag.Hata = "boyutu 5mb den az olmalıdır";
+                }
+                dosyaAdi = Guid.NewGuid().ToString() + uzanti;
+                klasoryolu = Path.Combine(env.WebRootPath, "img");
+                Directory.CreateDirectory(klasoryolu);
+                dosyaYolu = Path.Combine(klasoryolu, dosyaAdi);
+                using (FileStream stream = new FileStream(dosyaYolu, FileMode.CreateNew))
+                {
+                    favicon.CopyTo(stream);
+                }
+                ayar.Favicon = "img/" + dosyaAdi;
+            }
+           
+            db.SaveChanges();
+            return View(ayar);
+        }
     }
 }
