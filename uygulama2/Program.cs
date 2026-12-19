@@ -33,7 +33,7 @@ app.MapStaticAssets();
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Admin}/{action=KayitOl}/{id?}")
+    pattern: "{controller=Goruntu}/{action=Index}/{id?}")
     .WithStaticAssets();
 
 

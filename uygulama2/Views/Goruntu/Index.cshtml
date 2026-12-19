@@ -1,0 +1,988 @@
+﻿@{
+    Layout = null;
+}
+@model uygulama2.BirdenFazlaTablo.AnfVerileri
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaTech | Kurumsal Dijital Çözümler</title>
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #0f172a; /* Koyu Lacivert / Slate */
+            --secondary: #1e293b; /* Orta Koyu Slate */
+            --accent: #2563eb; /* Kurumsal Mavi */
+            --accent-hover: #1d4ed8;
+            --light: #f8fafc; /* Açık Arka Plan */
+            --white: #ffffff;
+            --text-dark: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--white);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- NAVBAR --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+        }
+
+            header.scrolled {
+                background: rgba(15, 23, 42, 0.98);
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--white);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            letter-spacing: -0.5px;
+        }
+
+            .logo span {
+                color: #38bdf8;
+            }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+            nav a:hover {
+                color: #38bdf8;
+            }
+
+        .nav-btn {
+            background: var(--accent);
+            color: var(--white) !important;
+            padding: 0.6rem 1.4rem;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+            .nav-btn:hover {
+                background: var(--accent-hover);
+                transform: translateY(-2px);
+            }
+
+        .mobile-toggle {
+            display: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* --- HERO SLIDER --- */
+        .slider-section {
+            position: relative;
+            height: 100vh;
+            min-height: 600px;
+            overflow: hidden;
+            background: var(--primary);
+        }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out, transform 6s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-size: cover;
+            background-position: center;
+            transform: scale(1.05);
+        }
+
+            .slide.active {
+                opacity: 1;
+                transform: scale(1);
+                z-index: 1;
+            }
+
+            .slide::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(135deg, rgba(15, 23, 42, 0.92) 0%, rgba(15, 23, 42, 0.65) 100%);
+            }
+
+        .slide-content {
+            position: relative;
+            z-index: 2;
+            max-width: 850px;
+            text-align: center;
+            padding: 0 2rem;
+            color: var(--white);
+        }
+
+        .slide-badge {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.15);
+            color: #38bdf8;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.5px;
+        }
+
+        .slide-content h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 1.2rem;
+            letter-spacing: -1px;
+        }
+
+        .slide-content p {
+            font-size: 1.15rem;
+            color: #cbd5e1;
+            margin-bottom: 2.5rem;
+            max-width: 650px;
+            margin-inline: auto;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--white);
+            padding: 0.9rem 2rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+            .btn-primary:hover {
+                background: var(--accent-hover);
+                transform: translateY(-2px);
+                box-shadow: 0 10px 25px rgba(37, 99, 235, 0.35);
+            }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--white);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            padding: 0.9rem 2rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+            .btn-outline:hover {
+                background: rgba(255, 255, 255, 0.1);
+                border-color: var(--white);
+            }
+
+        /* Slider Controls */
+        .slider-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            backdrop-filter: blur(5px);
+        }
+
+            .slider-arrow:hover {
+                background: var(--accent);
+                border-color: var(--accent);
+            }
+
+        .prev-slide {
+            left: 2rem;
+        }
+
+        .next-slide {
+            right: 2rem;
+        }
+
+        .slider-dots {
+            position: absolute;
+            bottom: 2.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.35);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+            .dot.active {
+                width: 32px;
+                border-radius: 10px;
+                background: #38bdf8;
+            }
+
+        /* --- GENEL BÖLÜM STİLLERİ --- */
+        section {
+            padding: 6rem 2rem;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-tag {
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            display: block;
+            margin-bottom: 0.75rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            letter-spacing: -0.5px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        /* --- HAKKIMIZDA --- */
+        #hakkimizda {
+            background: var(--white);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+            .about-image img {
+                width: 100%;
+                border-radius: 20px;
+                box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.15);
+                object-fit: cover;
+            }
+
+        .exp-badge {
+            position: absolute;
+            bottom: -25px;
+            right: -25px;
+            background: var(--primary);
+            color: var(--white);
+            padding: 1.5rem 2rem;
+            border-radius: 16px;
+            box-shadow: 0 15px 30px rgba(15, 23, 42, 0.25);
+            text-align: center;
+        }
+
+            .exp-badge h3 {
+                font-size: 2.2rem;
+                color: #38bdf8;
+                line-height: 1;
+                margin-bottom: 0.25rem;
+            }
+
+            .exp-badge p {
+                font-size: 0.85rem;
+                color: #cbd5e1;
+            }
+
+        .about-content h2 {
+            font-size: 2.3rem;
+            font-weight: 800;
+            margin-bottom: 1.2rem;
+            line-height: 1.2;
+        }
+
+        .about-content p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .stat-item h4 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        .stat-item p {
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        /* --- HİZMETLERİMİZ --- */
+        #hizmetler {
+            background: var(--light);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 2.5rem 2rem;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+            .service-card::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 4px;
+                background: var(--accent);
+                transform: scaleX(0);
+                transform-origin: left;
+                transition: var(--transition);
+            }
+
+            .service-card:hover {
+                transform: translateY(-8px);
+                box-shadow: 0 20px 35px -10px rgba(15, 23, 42, 0.1);
+                border-color: transparent;
+            }
+
+                .service-card:hover::before {
+                    transform: scaleX(1);
+                }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 14px;
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-icon {
+            background: var(--accent);
+            color: var(--white);
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* --- İLETİŞİM & SİTE BİLGİLERİ --- */
+        #iletisim {
+            background: var(--white);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 4rem;
+            background: var(--primary);
+            border-radius: 24px;
+            padding: 4rem;
+            color: var(--white);
+            box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
+        }
+
+        .contact-info h3 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .contact-info > p {
+            color: #94a3b8;
+            margin-bottom: 2.5rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.2rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .info-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.08);
+            color: #38bdf8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .info-item h4 {
+            font-size: 1rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .info-item p {
+            color: #cbd5e1;
+            font-size: 0.95rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2.5rem;
+        }
+
+            .social-links a {
+                width: 42px;
+                height: 42px;
+                border-radius: 10px;
+                background: rgba(255, 255, 255, 0.08);
+                color: var(--white);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                text-decoration: none;
+                transition: var(--transition);
+                font-size: 1.1rem;
+            }
+
+                .social-links a:hover {
+                    background: var(--accent);
+                    transform: translateY(-3px);
+                }
+
+        .contact-form {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 16px;
+            color: var(--text-dark);
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+            .form-group label {
+                display: block;
+                font-size: 0.9rem;
+                font-weight: 600;
+                margin-bottom: 0.4rem;
+                color: var(--secondary);
+            }
+
+            .form-group input,
+            .form-group textarea {
+                width: 100%;
+                padding: 0.85rem 1rem;
+                border: 1px solid var(--border);
+                border-radius: 10px;
+                font-size: 0.95rem;
+                transition: var(--transition);
+                outline: none;
+            }
+
+                .form-group input:focus,
+                .form-group textarea:focus {
+                    border-color: var(--accent);
+                    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+                }
+
+            .form-group textarea {
+                resize: vertical;
+                min-height: 120px;
+            }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #0b1120;
+            color: #94a3b8;
+            padding: 3rem 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+            .footer-links a {
+                color: #94a3b8;
+                text-decoration: none;
+                font-size: 0.9rem;
+                transition: var(--transition);
+            }
+
+                .footer-links a:hover {
+                    color: var(--white);
+                }
+
+        /* --- RESPONSIVE --- */
+        @@media (max-width: 992px) {
+            .about-grid, .contact-grid
+
+        {
+            grid-template-columns: 1fr;
+        }
+
+        .exp-badge {
+            right: 15px;
+            bottom: 15px;
+        }
+
+        .slide-content h1 {
+            font-size: 2.5rem;
+        }
+
+        .contact-grid {
+            padding: 2.5rem 1.5rem;
+        }
+
+        }
+
+        @@media (max-width: 768px) {
+            nav ul
+
+        {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background: var(--primary);
+            flex-direction: column;
+            padding: 2rem;
+            gap: 1.5rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        nav ul.active {
+            display: flex;
+        }
+
+        .mobile-toggle {
+            display: block;
+        }
+
+        .slider-arrow {
+            display: none;
+        }
+
+        .footer-container {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header id="header">
+        <div class="nav-container">
+            <a href="#anasayfa" class="logo">
+                <i class="fa-solid fa-cube" style="color:#38bdf8;"></i>
+               @Model.ayr.Adi</span>
+            </a>
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#anasayfa">Ana Sayfa</a></li>
+                    <li><a href="#hakkimizda">Hakkımızda</a></li>
+                    <li><a href="#hizmetler">Hizmetlerimiz</a></li>
+                    <li><a href="#iletisim" class="nav-btn">İletişim</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-toggle" id="mobileToggle">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SLIDER -->
+    <section id="anasayfa" class="slider-section" style="padding:0;">
+        <!-- Slide 1 -->
+        <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1920&q=80');">
+            <div class="slide-content">
+                <span class="slide-badge">YENİLİKÇİ TEKNOLOJİ PARTNERİNİZ</span>
+                <h1>İşinizi Dijital Dünyada Geleceğe Taşıyoruz</h1>
+                <p>Modern yazılım mimarileri, kullanıcı odaklı web tasarımları ve ölçeklenebilir kurumsal çözümlerle markanıza değer katıyoruz.</p>
+                <div class="btn-group">
+                    <a href="#hizmetler" class="btn-primary">Hizmetlerimizi İnceleyin</a>
+                    <a href="#iletisim" class="btn-outline">Teklif Alın</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1920&q=80');">
+            <div class="slide-content">
+                <span class="slide-badge">ÖZEL YAZILIM & MOBİL ÇÖZÜMLER</span>
+                <h1>Fikirlerinizi Güçlü Uygulamalara Dönüştürün</h1>
+                <p>iOS, Android ve masaüstü platformlar için yüksek performanslı, güvenli ve sürdürülebilir yazılım projeleri geliştiriyoruz.</p>
+                <div class="btn-group">
+                    <a href="#hakkimizda" class="btn-primary">Bizi Tanıyın</a>
+                    <a href="#iletisim" class="btn-outline">Bize Ulaşın</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1920&q=80');">
+            <div class="slide-content">
+                <span class="slide-badge">DİJİTAL BÜYÜME & STRATEJİ</span>
+                <h1>Arama Motorlarında ve Sosyal Medyada Öne Çıkın</h1>
+                <p>Veri odaklı SEO stratejileri ve kurumsal dijital danışmanlık hizmetlerimizle hedef kitlenize en etkili yoldan ulaşın.</p>
+                <div class="btn-group">
+                    <a href="#hizmetler" class="btn-primary">Çözümlerimiz</a>
+                    <a href="#iletisim" class="btn-outline">Danışmanlık Alın</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slider Arrows -->
+        <button class="slider-arrow prev-slide" aria-label="Önceki"><i class="fa-solid fa-chevron-left"></i></button>
+        <button class="slider-arrow next-slide" aria-label="Sonraki"><i class="fa-solid fa-chevron-right"></i></button>
+
+        <!-- Slider Dots -->
+        <div class="slider-dots">
+            <span class="dot active" data-index="0"></span>
+            <span class="dot" data-index="1"></span>
+            <span class="dot" data-index="2"></span>
+        </div>
+    </section>
+
+    <!-- HAKKIMIZDA -->
+    <section id="hakkimizda">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=80" alt="Ekibimiz">
+                    <div class="exp-badge">
+                        <h3>10+</h3>
+                        <p>Yıllık Sektör<br>Deneyimi</p>
+                    </div>
+                </div>
+                <div class="about-content">
+                    
+                   @Model.ayr.Aciklama
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HİZMETLERİMİZ -->
+    <section id="hizmetler">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Hizmetlerimiz</span>
+                <h2>Markanız İçin Profesyonel Çözümler</h2>
+                <p>İhtiyaçlarınıza özel olarak tasarlanmış, modern ve ölçeklenebilir hizmet yelpazemizle dijital dünyada fark yaratın.</p>
+            </div>
+
+            <div class="services-grid">
+                @foreach (var veri in Model.Hizmetveri)
+                {
+                    <div class="service-card">
+                        <div class="service-icon"><img src="~/@veri.Resim" /></div>
+                        <h3>@veri.Adi</h3>
+                        <p>@veri.Aciklama</p>
+                    </div>
+
+                }
+            </div>
+        </div>
+    </section>
+
+    <!-- İLETİŞİM & SİTE BİLGİLERİ -->
+    <section id="iletisim">
+        <div class="container">
+            <div class="contact-grid">
+                <!-- Site Bilgileri -->
+                <div class="contact-info">
+                    <span class="section-tag" style="color:#38bdf8;">İletişim & Bilgiler</span>
+                    <h3>Projenizi Konuşalım</h3>
+                    <p>Yeni bir proje, danışmanlık talebi veya sorularınız için aşağıdaki kanallardan bize her zaman ulaşabilirsiniz.</p>
+
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+                        <div>
+                            <h4>Adres</h4>
+                            <p>@Model.ayr.Adres</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
+                        <div>
+                            <h4>Telefon</h4>
+                            <p>@Model.ayr.Telefon</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
+                        <div>
+                            <h4>E-Posta</h4>
+                            <p>@Model.ayr.Email</p>
+                        </div>
+                    </div>
+
+                    <!-- Sosyal Medya Linkleri -->
+                    <div class="social-links">
+                        <a href="@Model.ayr.Facebook" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="@Model.ayr.Instagram" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="@Model.ayr.Twitter" target="_blank" aria-label="X / Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="@Model.ayr.Linkedin" target="_blank" aria-label="GitHub"><i class="fa-brands fa-Linkedln"></i></a>
+                      
+                    </div>
+                </div>
+
+                <!-- İletişim Formu -->
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Adınız Soyadınız</label>
+                            <input type="text" id="name" placeholder="Örn: Ahmet Yılmaz" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">E-Posta Adresiniz</label>
+                            <input type="email" id="email" placeholder="ornek@firma.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Konu</label>
+                            <input type="text" id="subject" placeholder="Proje teklifi / Bilgi alma" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Mesajınız</label>
+                            <textarea id="message" placeholder="Projenizden kısaca bahsedin..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary" style="width:100%;">
+                            <i class="fa-solid fa-paper-plane" style="margin-right:8px;"></i>Mesajı Gönder
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2026 NovaTech Dijital Çözümler. Tüm hakları saklıdır.</p>
+            <div class="footer-links">
+                <a href="#anasayfa">Ana Sayfa</a>
+                <a href="#hakkimizda">Hakkımızda</a>
+                <a href="#hizmetler">Hizmetlerimiz</a>
+                <a href="#iletisim">Gizlilik Politikası</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Navbar Scroll Efekti
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Mobil Menü
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navMenu = document.getElementById('navMenu');
+        mobileToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+        document.querySelectorAll('#navMenu a').forEach(link => {
+            link.addEventListener('click', () => navMenu.classList.remove('active'));
+        });
+
+        // Slider İşlevleri
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.dot');
+        const prevBtn = document.querySelector('.prev-slide');
+        const nextBtn = document.querySelector('.next-slide');
+        let currentSlide = 0;
+        let slideInterval;
+
+        function showSlide(index) {
+            slides.forEach((s, i) => {
+                s.classList.toggle('active', i === index);
+            });
+            dots.forEach((d, i) => {
+                d.classList.toggle('active', i === index);
+            });
+            currentSlide = index;
+        }
+
+        function nextSlide() {
+            let next = (currentSlide + 1) % slides.length;
+            showSlide(next);
+        }
+
+        function prevSlide() {
+            let prev = (currentSlide - 1 + slides.length) % slides.length;
+            showSlide(prev);
+        }
+
+        function startAutoSlide() {
+            slideInterval = setInterval(nextSlide, 5500);
+        }
+
+        function resetAutoSlide() {
+            clearInterval(slideInterval);
+            startAutoSlide();
+        }
+
+        nextBtn.addEventListener('click', () => { nextSlide(); resetAutoSlide(); });
+        prevBtn.addEventListener('click', () => { prevSlide(); resetAutoSlide(); });
+
+        dots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                showSlide(parseInt(dot.getAttribute('data-index')));
+                resetAutoSlide();
+            });
+        });
+
+        startAutoSlide();
+
+        // İletişim Formu Demo Bildirimi
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Mesajınız başarıyla alındı! En kısa sürede sizinle iletişime geçeceğiz.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
