@@ -107,15 +107,103 @@ namespace uygulama2.Controllers
             Hizmetler hz = new Hizmetler();
             hz.Adi = baslik;
             hz.Aciklama = aciklama;
-            hz.Resim = "/img/" + dosyaAdi;
+            hz.Resim = "img/" + dosyaAdi;
             db.Hizmetler.Add(hz);
             db.SaveChanges();
+            return RedirectToAction("Projeler");
+        }
+        [HttpGet]
+        public IActionResult ProjeDuzenle(int id) 
+        {
+            if (!kontrol())
+            {
+                return RedirectToAction("Giris", "Admin");
+            }
+            var veri=db.Hizmetler.FirstOrDefault(x => x.Id == id);
+
+            return View(veri);
+        }
+        [HttpPost]
+        public IActionResult ProjeDuzenle(int id, string baslik, string aciklama, IFormFile gorsel) 
+        {             
+            if (!kontrol())
+            {
+                return RedirectToAction("Giris", "Admin");
+            }
+            if (gorsel == null || gorsel.Length == 0)
+            {
+                var gnc = db.Hizmetler.FirstOrDefault(x => x.Id == id);
+                gnc.Adi = baslik;
+                gnc.Aciklama = aciklama;
+                db.SaveChanges();
+                return RedirectToAction("Projeler");
+            }
+            string uzanti = Path.GetExtension(gorsel.FileName).ToLowerInvariant();
+            string[] izinliUzantilar =
+            {
+                ".jpg",".jpeg",".png",".webp"
+            };
+            if (!izinliUzantilar.Contains(uzanti))
+            {
+                ViewBag.Hata = "Görsel türü jpg, jpeg, png, webp olmalıdır";
+            }
+            if (gorsel.Length > 5 * 1024 * 1024)
+            {
+                ViewBag.Hata = "boyutu 5mb den az olmalıdır";
+            }
+            string dosyaAdi = Guid.NewGuid().ToString() + uzanti;
+            string klasoryolu = Path.Combine(env.WebRootPath, "img");
+            Directory.CreateDirectory(klasoryolu);
+            string dosyaYolu = Path.Combine(klasoryolu, dosyaAdi);
+            using (FileStream stream = new FileStream(dosyaYolu, FileMode.CreateNew))
+            {
+                gorsel.CopyTo(stream);
+            }
+            
+            var guncel = db.Hizmetler.FirstOrDefault(x => x.Id == id);
+            string yol = Path.Combine(env.WebRootPath, guncel.Resim);
+            guncel.Adi = baslik;
+            guncel.Aciklama = aciklama;
+            guncel.Resim = "img/" + dosyaAdi;
+            db.SaveChanges();
+            if(yol != null && System.IO.File.Exists(yol))
+            {
+                System.IO.File.Delete(yol);
+            }
             return RedirectToAction("Projeler");
         }
 
         public IActionResult Projeler()
         {
-            return View();
+            if (!kontrol())
+            {
+                return RedirectToAction("Giris", "Admin");
+            }
+            List<Hizmetler> proje = db.Hizmetler.ToList();
+            return View(proje);
+        }
+       
+        public IActionResult ProjeSil(int id)
+        {
+            if (!kontrol()) 
+            {
+                return RedirectToAction("Giris", "Admin"); 
+            }
+            var proje= db.Hizmetler.FirstOrDefault(x => x.Id == id);
+            if (proje == null)
+            {
+                return NotFound();
+            }
+            
+            string dosyaYolu = Path.Combine(env.WebRootPath,proje.Resim);
+            db.Hizmetler.Remove(proje);
+            db.SaveChanges();
+            if(dosyaYolu!=null && System.IO.File.Exists(dosyaYolu))
+            {
+                System.IO.File.Delete(dosyaYolu);
+            }
+            return RedirectToAction("Projeler");
+
         }
     }
 }
